@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+  body{background:#0e1117;color:#eee;overflow-x:hidden;scroll-behavior:smooth;transition:background 0.5s, color 0.5s;}
+  a{color:#00d4ff;text-decoration:none;}
+  a:hover{color:#fff;text-shadow:0 0 6px #00d4ff;}
+  .light{background:#f8f9fa;color:#212529;}
+  .light a{color:#0d6efd;}
+  .light a:hover{color:#0a58ca;text-shadow:none;}
+  .light .card{background:rgba(0,0,0,0.03);box-shadow:0 0 15px rgba(0,0,0,0.1);}
+  .light .skills-bar .bar{background:#dee2e6;}
+  .light .skills-bar .bar span{box-shadow:0 0 5px rgba(13,110,253,0.5);}
+  .light h1, .light h2, .light h3, .light h4{color:#0d6efd;text-shadow:none;}
+  .light nav{background:rgba(255,255,255,0.95);border-bottom:2px solid #0d6efd;}
+  .light .theme-toggle{background:#0d6efd;color:white;}
+  .light .theme-toggle:hover{background:#0b5ed7;box-shadow:0 0 10px rgba(13,110,253,0.5);}
+  .light section, .light header{background:rgba(255,255,255,0.7);box-shadow:0 0 20px rgba(0,0,0,0.1);border-left:6px solid #0d6efd;border-right:6px solid #6c757d;}
+  .light .project-card{background:rgba(255,255,255,0.8);box-shadow:0 0 10px rgba(0,0,0,0.1);}
+  .light footer{background:rgba(248,249,250,0.9);color:#495057;border-top:2px solid #0d6efd;}
+
+  #particles-js{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;}
+  nav{position:fixed;top:0;left:0;width:100%;background:rgba(0,0,0,0.85);padding:15px;text-align:center;z-index:1000;box-shadow:0 2px 15px rgba(0,0,0,0.5);border-bottom:2px solid #00d4ff;transition:background 0.5s;}
+  nav a{margin:0 20px;font-weight:bold;transition:0.3s;}
+  nav a:hover{color:#00d4ff;text-shadow:0 0 8px #00d4ff;}
+  .theme-toggle{position:fixed;bottom:30px;right:30px;padding:12px 18px;border:none;border-radius:50px;background:#00d4ff;color:#0e1117;cursor:pointer;z-index:1001;transition:0.3s;}
+  .theme-toggle:hover{background:#0078d7;color:#fff;box-shadow:0 0 10px #00d4ff;}
+
+  section, header{
+    min-height:90vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    padding:50px 30px;opacity:0;transform:translateY(60px);transition:all 1s ease;
+    border-left:6px solid #00d4ff;border-right:6px solid #0078d7;border-radius:20px;margin:20px 50px;
+    box-shadow:0 0 30px rgba(0,212,255,0.2);background:rgba(0,0,0,0.4);background-attachment:fixed;
+  }
+  section.show, header.show{opacity:1;transform:translateY(0);}
+  h1,h2{color:#00d4ff;margin-bottom:20px;text-shadow:0 0 8px #00d4ff;}
+  p{max-width:800px;font-size:1.2rem;line-height:1.8;margin-bottom:15px;}
+
+  .profile-pic{width:160px;height:160px;border-radius:50%;object-fit:cover;border:4px solid #00d4ff;margin-bottom:20px;box-shadow:0 0 20px #00d4ff;animation:float 4s ease-in-out infinite;}
+  @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+
+  .card{background:rgba(255,255,255,0.05);padding:25px;border-radius:15px;width:100%;max-width:700px;text-align:left;margin:15px 0;box-shadow:0 0 20px rgba(0,212,255,0.3);transition:transform 0.3s, box-shadow 0.3s;}
+  .card:hover{transform:scale(1.03);box-shadow:0 0 25px #00d4ff;}
+  .card h3{color:#00d4ff;margin-bottom:12px;}
+  .card ul{list-style: disc inside; margin-left: 15px;}
+  .card ul li{margin-bottom:10px;}
+
+  .skills-bar{margin:15px 0;width:100%;max-width:700px;}
+  .skills-bar p{margin-bottom:5px;font-weight:bold;text-align:left;}
+  .bar{background:#333;border-radius:10px;overflow:hidden;}
+  .bar span{display:block;height:22px;background:linear-gradient(90deg,#00d4ff,#0078d7);box-shadow:0 0 8px #00d4ff;width:0;transition:width 2s ease;}
+
+  /* Projects Slider - Fixed */
+  .projects-container{position:relative;width:90%;max-width:1000px;margin:auto;overflow:hidden;}
+  .projects-slider{display:flex;transition:transform 0.5s ease;gap:20px;}
+  .project-card{flex:0 0 calc(33.333% - 20px);background:rgba(255,255,255,0.05);padding:20px;border-radius:15px;text-align:left;box-shadow:0 0 15px rgba(0,0,255,0.4);transition:transform 0.3s, box-shadow 0.3s;overflow:hidden;position:relative;}
+  .project-card:hover{transform:scale(1.05);box-shadow:0 0 20px #00d4ff;}
+  .project-card img{width:100%;height:180px;object-fit:cover;border-radius:12px;margin-bottom:10px;transition:transform 0.5s;}
+  .project-card:hover img{transform:scale(1.05);}
+  .project-card h4{color:#00d4ff;margin-bottom:8px;text-shadow:0 0 5px #00d4ff;}
+  .project-card p{font-size:1rem;transition:0.3s;opacity:1;transform:translateY(0);height:80px;overflow:hidden;}
+  .slider-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,0.5);color:#00d4ff;border:none;padding:12px;border-radius:50%;cursor:pointer;transition:0.3s;z-index:10;font-size:20px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;}
+  .slider-btn:hover{background:rgba(0,0,0,0.8);}
+  .slider-left{left:10px;} .slider-right{right:10px;}
+  .slider-btn.hidden{display:none;}
+
+  form{display:flex;flex-direction:column;gap:15px;max-width:500px;margin:0 auto;}
+  input, textarea{padding:10px;border-radius:8px;border:none;background:rgba(255,255,255,0.1);color:#eee;}
+  input:focus, textarea:focus{outline:none;background:rgba(0,212,255,0.2);}
+  button{padding:12px;border:none;border-radius:8px;background:#00d4ff;color:#0e1117;font-weight:bold;cursor:pointer;transition:0.3s;}
+  button:hover{background:#0078d7;color:#fff;box-shadow:0 0 10px #00d4ff;}
+
+  footer{text-align:center;padding:20px;background:rgba(0,0,0,0.75);color:#aaa;margin-top:20px;border-top:2px solid #00d4ff;}
+
+  @media (max-width:1024px){
+    .project-card{flex:0 0 calc(50% - 20px);}
+  }
+
+  @media (max-width:768px){
+    .project-card{flex:0 0 100%;}
+    .projects-slider{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;}
+    .projects-slider::-webkit-scrollbar{display:none;}
+    nav a{margin:0 10px;}
+    section, header{margin:20px 20px;}
+    .slider-btn{display:none;}
+  }
+
+  /* Typing animation for About */
+  .typing-text{border-right:2px solid #00d4ff;white-space:nowrap;overflow:hidden;font-size:1.2rem;max-width:800px;margin:auto;}
+</style>
+</head>
+<body>
+
+<canvas id="particles-js"></canvas>
+
+<nav>
+  <a href="#about">About</a>
+  <a href="#education">Education</a>
+  <a href="#training">Training</a>
+  <a href="#skills">Skills</a>
+  <a href="#projects">Projects</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<button class="theme-toggle" onclick="toggleTheme()">🌞 / 🌙</button>
+<header id="about">
+  <img src="joo.jpg" alt="Youssef Esam" class="profile-pic">
+  <h1>Youssef Esam</h1>
+  <p id="typing"></p>
+</header>
+<section id="education">
+  <h2>Education</h2>
+  <div class="card">
+    <h3>Faculty of Computer Science & Artificial Intelligence</h3>
+    <ul>
+      <li>Expected Graduation: 2026</li>
+      <li>GPA: 3</li>
+      <li>Relevant Courses: OOP, Database Systems, Software Engineering, Computer Networks</li>
+    </ul>
+  </div>
+</section>
+
+<section id="training">
+  <h2>Certifications & Training</h2>
+  <div class="card">
+    <h3>.NET Track Certification – ITI</h3>
+    <ul>
+      <li>120-hour intensive training covering C#, Entity Framework, MVC</li>
+      <li>Topics: OOP, MVC Architecture, EF, LINQ, SQL Server, Debugging</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>C# & C# Advanced – ITI</h3>
+    <ul>
+      <li>90-hour specialized training on C# fundamentals and advanced topics</li>
+      <li>Topics: Delegates, Events, Generics, Exception Handling, File I/O, Multithreading, Async Programming</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>.NET Track – Mindset Training Center</h3>
+    <ul>
+      <li>90-hour .NET and SDLC focused training</li>
+      <li>Topics: MVC Development, Database Management, Git, SDLC</li>
+    </ul>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skills-bar"><p>C#</p><div class="bar"><span data-width="90%"></span></div></div>
+  <div class="skills-bar"><p>SQL</p><div class="bar"><span data-width="85%"></span></div></div>
+  <div class="skills-bar"><p>.NET / MVC</p><div class="bar"><span data-width="80%"></span></div></div>
+  <div class="skills-bar"><p>Entity Framework</p><div class="bar"><span data-width="75%"></span></div></div>
+  <div class="skills-bar"><p>Git / GitHub</p><div class="bar"><span data-width="70%"></span></div></div>
+
+  <div class="card">
+    <h3>Soft Skills</h3>
+    <ul>
+      <li>Effective Communication</li>
+      <li>Teamwork & Collaboration</li>
+      <li>Professional Ethics</li>
+      <li>Self-Learning & Adaptability</li>
+      <li>Exploring New Technologies & Frameworks</li>
+      <li>Reading about AI & Machine Learning</li>
+    </ul>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="projects-container">
+    <button class="slider-btn slider-left" onclick="slideProjects(-1)">‹</button>
+    <div class="projects-slider" id="projectsSlider">
+      <div class="project-card">
+        <img src="Studentmangmend system.webp" alt="Student Management System">
+        <h4>Student Management System</h4>
+        <p>ASP.NET MVC & EF web app to manage student records. Features: Add, update, delete, search.</p>
+      </div>
+      <div class="project-card">
+        <img src="Ecommerce.webp" alt="E-Commerce Database">
+        <h4>E-Commerce Database Design</h4>
+        <p>SQL Server relational DB with ER diagrams & normalization for e-commerce platform.</p>
+      </div>
+      <div class="project-card">
+        <img src="todolist.webp" alt="To-Do List">
+        <h4>To-Do List</h4>
+        <p>Web application to manage daily tasks with CRUD operations and local storage support.</p>
+      </div>
+      <div class="project-card">
+        <img src="colorblind.webp" alt="ColorBlind API">
+        <h4>ColorBlind API</h4>
+        <p>API to simulate color blindness effects on images for accessibility testing.</p>
+      </div>
+      <div class="project-card">
+        <img src="Coursemangment.webp" alt="Course Management System">
+        <h4>Course Management System</h4>
+        <p>ASP.NET MVC application to manage courses, instructors, and students efficiently.</p>
+      </div>
+    </div>
+    <button class="slider-btn slider-right" onclick="slideProjects(1)">›</button>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <div class="card">
+    <form id="contactForm">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <input type="tel" placeholder="Phone Number" required>
+      <textarea placeholder="Message" rows="5" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+    <div style="margin-top:20px;text-align:left;">
+      <p>Email: <a href="mailto:esamyoussef975@gmail.com">esamyoussef975@gmail.com</a></p>
+      <p>Phone: +20 10 177 8931</p>
+      <p>LinkedIn: <a href="https://www.linkedin.com/in/youssef-esam-a55808279/">https://www.linkedin.com/in/youssef-esam-a55808279/</a></p>
+      <p>GitHub: <a href="#">github.com/youssefesam</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Youssef Esam | Built with ❤️ and JavaScript</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+<script>
+  // Particles.js
+  particlesJS("particles-js", {
+    "particles": {
+      "number": {"value":80,"density":{"enable":true,"value_area":800}},
+      "color":{"value":"#00d4ff"},
+      "shape":{"type":"circle","stroke":{"width":0,"color":"#000"}},
+      "opacity":{"value":0.5,"random":true},
+      "size":{"value":3,"random":true},
+      "line_linked":{"enable":true,"distance":150,"color":"#00d4ff","opacity":0.4,"width":1},
+      "move":{"enable":true,"speed":2,"direction":"none","random":false,"straight":false,"out_mode":"out"}
+    },
+    "interactivity":{"detect_on":"canvas","events":{"onhover":{"enable":true,"mode":"repulse"},"onclick":{"enable":true,"mode":"push"}},"modes":{"repulse":{"distance":100},"push":{"particles_nb":4}}}
+  });
+
+  // Scroll Animations
+  const sections = document.querySelectorAll("section, header");
+  const bars = document.querySelectorAll(".bar span");
+  window.addEventListener("scroll",()=> {
+    sections.forEach(sec => {
+      const top = sec.getBoundingClientRect().top;
+      if(top < window.innerHeight-100) sec.classList.add("show");
+    });
+    bars.forEach(bar => {
+      const top = bar.getBoundingClientRect().top;
+      if(top < window.innerHeight-50) bar.style.width = bar.dataset.width;
+    });
+  });
+
+  // Typing Effect
+  const typingText = "A motivated fourth-year Computer Sceince student at Benha University with strong interest in software development, particularly in .NET and C#. Seeking an internship or entry-level position to apply my technical skills and contribute to innovative projects while continuing to grow professionally.";
+  let idx = 0;
+  function type() {
+    if(idx < typingText.length){
+      document.getElementById("typing").innerHTML += typingText[idx];
+      idx++;
+      setTimeout(type, 40);
+    }
+  }
+  type();
+
+  // Contact Form
+  document.getElementById("contactForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    alert("Thanks! Your message has been sent.");
+    this.reset();
+  });
+
+  // Dark/Light Theme Toggle
+  function toggleTheme(){
+    document.body.classList.toggle("light");
+    const nav = document.querySelector("nav");
+    nav.style.background = document.body.classList.contains("light") ? "rgba(255,255,255,0.95)" : "rgba(0,0,0,0.85)";
+    
+    // Update particles color based on theme
+    if (document.body.classList.contains("light")) {
+      particlesJS("particles-js", {
+        "particles": {
+          "number": {"value":80,"density":{"enable":true,"value_area":800}},
+          "color":{"value":"#0d6efd"},
+          "shape":{"type":"circle","stroke":{"width":0,"color":"#000"}},
+          "opacity":{"value":0.5,"random":true},
+          "size":{"value":3,"random":true},
+          "line_linked":{"enable":true,"distance":150,"color":"#0d6efd","opacity":0.4,"width":1},
+          "move":{"enable":true,"speed":2,"direction":"none","random":false,"straight":false,"out_mode":"out"}
+        },
+        "interactivity":{"detect_on":"canvas","events":{"onhover":{"enable":true,"mode":"repulse"},"onclick":{"enable":true,"mode":"push"}},"modes":{"repulse":{"distance":100},"push":{"particles_nb":4}}}
+      });
+    } else {
+      particlesJS("particles-js", {
+        "particles": {
+          "number": {"value":80,"density":{"enable":true,"value_area":800}},
+          "color":{"value":"#00d4ff"},
+          "shape":{"type":"circle","stroke":{"width":0,"color":"#000"}},
+          "opacity":{"value":0.5,"random":true},
+          "size":{"value":3,"random":true},
+          "line_linked":{"enable":true,"distance":150,"color":"#00d4ff","opacity":0.4,"width":1},
+          "move":{"enable":true,"speed":2,"direction":"none","random":false,"straight":false,"out_mode":"out"}
+        },
+        "interactivity":{"detect_on":"canvas","events":{"onhover":{"enable":true,"mode":"repulse"},"onclick":{"enable":true,"mode":"push"}},"modes":{"repulse":{"distance":100},"push":{"particles_nb":4}}}
+      });
+    }
+  }
+
+  // Projects Slider - Fixed
+  const slider = document.getElementById("projectsSlider");
+  const projects = slider.querySelectorAll(".project-card");
+  const prevBtn = document.querySelector(".slider-left");
+  const nextBtn = document.querySelector(".slider-right");
+  let currentIndex = 0;
+  let cardsToShow = 3;
+
+  function updateCardsToShow() {
+    if (window.innerWidth <= 768) {
+      cardsToShow = 1;
+      prevBtn.classList.add('hidden');
+      nextBtn.classList.add('hidden');
+    } else if (window.innerWidth <= 1024) {
+      cardsToShow = 2;
+      prevBtn.classList.remove('hidden');
+      nextBtn.classList.remove('hidden');
+    } else {
+      cardsToShow = 3;
+      prevBtn.classList.remove('hidden');
+      nextBtn.classList.remove('hidden');
+    }
+    updateSlider();
+  }
+
+  function updateSlider() {
+    const cardWidth = projects[0].offsetWidth + 20; // 20px gap
+    slider.style.transform = `translateX(-${currentIndex * cardWidth}px)`;
+    
+    // Show/hide buttons based on position
+    prevBtn.style.display = currentIndex === 0 ? 'none' : 'flex';
+    nextBtn.style.display = currentIndex >= projects.length - cardsToShow ? 'none' : 'flex';
+  }
+
+  function slideProjects(dir) {
+    currentIndex += dir;
+    
+    // Boundary checks
+    if (currentIndex < 0) currentIndex = 0;
+    if (currentIndex > projects.length - cardsToShow) currentIndex = projects.length - cardsToShow;
+    
+    updateSlider();
+  }
+
+  // Initialize slider and handle resize
+  window.addEventListener('resize', updateCardsToShow);
+  updateCardsToShow();
+</script>
+
+</body>
+</html>
